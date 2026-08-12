@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    /* Champagne Light Theme */
+    --bg-main: #FAF8F2;             /* Soft Champagne Cream Canvas */
+    --bg-surface: #FFFFFF;          /* Pure Card Surface */
+    --border-color: #E6DFCE;        /* Champagne Border */
+    --text-primary: #08241C;         /* Deep Emerald Ink Text */
+    --text-secondary: #3B5249;       /* High Contrast Readable Slate-Emerald */
+    --brand-primary: #0A3227;       /* Rich Emerald Ink */
+    --brand-accent: #C29B38;        /* Champagne Gold Accent */
+    --brand-champagne-light: #F4ECC8;/* Champagne Pill Highlight */
+    --accent-emerald: #059669;      /* Emerald Green Status Glow */
+  }
+
+  .dark {
+    /* Emerald Ink Dark Theme */
+    --bg-main: #031812;             /* Deep Emerald Ink Canvas */
+    --bg-surface: #07261D;          /* Emerald Ink Card Surface */
+    --border-color: #0F3F32;        /* Emerald Ink Card Border */
+    --text-primary: #F3EFE3;         /* Champagne Off-White Primary Text */
+    --text-secondary: #B0C4BC;       /* High Contrast Light Emerald Tint Text */
+    --brand-primary: #10B981;       /* Emerald Accent Glow */
+    --brand-accent: #E2BF65;        /* Radiant Champagne Gold */
+    --brand-champagne-light: #0D382B;/* Dark Mode Pill Highlight */
+    --accent-emerald: #10B981;      /* Bright Emerald Green */
+  }
+}
+
+html {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@layer utilities {
+  .bg-subtle-grid {
+    background-size: 36px 36px;
+    background-image: 
+      linear-gradient(to right, rgba(194, 155, 56, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(194, 155, 56, 0.08) 1px, transparent 1px);
+  }
+
+  .dark .bg-subtle-grid {
+    background-image: 
+      linear-gradient(to right, rgba(15, 63, 50, 0.45) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 63, 50, 0.45) 1px, transparent 1px);
+  }
+}
+
+/* Custom smooth scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-accent);
+}

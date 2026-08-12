@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+  <defs>
+    <!-- Dark Emerald Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#08241C" />
+      <stop offset="100%" stop-color="#031812" />
+    </linearGradient>
+
+    <!-- Emerald Metallic Gradient -->
+    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="50%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+
+    <!-- Champagne Gold Gradient -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5E5C0" />
+      <stop offset="35%" stop-color="#E2BF65" />
+      <stop offset="70%" stop-color="#C29B38" />
+      <stop offset="100%" stop-color="#A07C2E" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Rounded Badge -->
+  <rect x="4" y="4" width="92" height="92" rx="26" fill="url(#bgGrad)" stroke="url(#goldGrad)" stroke-width="3" />
+
+  <!-- GM Monogram Emblem -->
+  <g transform="translate(0, 0)">
+    <!-- Letter G in Emerald with Gold Border -->
+    <path
+      d="M 50 22 C 34 22 22 32 22 48 C 22 64 34 74 50 74 C 58 74 64 70 68 64 L 68 50 L 48 50 L 48 40 L 80 40 L 80 66 C 72 76 62 82 48 82 C 26 82 10 68 10 48 C 10 26 26 12 50 12 C 64 12 76 18 84 28 L 72 38 C 66 30 58 22 50 22 Z"
+      fill="url(#emeraldGrad)"
+      stroke="url(#goldGrad)"
+      stroke-width="1.8"
+    />
+
+    <!-- Diagonal Accent Blade -->
+    <path
+      d="M 40 50 L 88 12 L 82 22 Z"
+      fill="url(#goldGrad)"
+    />
+
+    <!-- Letter M in Champagne Gold -->
+    <path
+      d="M 46 45 L 58 45 L 68 68 L 78 45 L 90 45 L 90 88 L 80 88 L 80 58 L 71 80 L 65 80 L 56 58 L 56 88 L 46 88 Z"
+      fill="url(#goldGrad)"
+      stroke="#08241C"
+      stroke-width="1"
+    />
+  </g>
+</svg>
