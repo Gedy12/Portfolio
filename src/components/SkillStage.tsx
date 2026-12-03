@@ -7,9 +7,10 @@ interface SkillStageProps {
   onNavigate: (section: NavSection) => void;
 }
 
-const CATEGORIES: ('Frontend' | 'Backend' | 'Mobile')[] = [
+const CATEGORIES: ('Frontend' | 'Backend' | 'Database' | 'Mobile')[] = [
   'Frontend',
   'Backend',
+  'Database',
   'Mobile',
 ];
 
@@ -47,7 +48,7 @@ export const SkillStage: React.FC<SkillStageProps> = ({ onNavigate }) => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 lg:gap-4">
           {CATEGORIES.map((category, idx) => {
             const items = SKILLS_DATA.filter((s) => s.category === category);
             return (

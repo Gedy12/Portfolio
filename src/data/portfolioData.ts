@@ -54,6 +54,22 @@ export const SKILLS_DATA: SkillItem[] = [
 
   // Backend
   {
+    id: 'nextjs-backend',
+    name: 'Next.js',
+    category: 'Backend',
+    description: 'API Routes, Server Actions & Full-Stack SSR',
+    color: 'from-slate-500/10 to-teal-500/10 border-teal-500/30 text-slate-800 dark:text-slate-200',
+    badge: 'Full-Stack',
+  },
+  {
+    id: 'nodejs',
+    name: 'Node.js',
+    category: 'Backend',
+    description: 'Event-Driven Server Runtime & REST APIs',
+    color: 'from-teal-500/10 to-teal-600/10 border-teal-500/30 text-teal-600 dark:text-teal-400',
+    badge: 'Node.js',
+  },
+  {
     id: 'php',
     name: 'PHP',
     category: 'Backend',
@@ -92,6 +108,32 @@ export const SKILLS_DATA: SkillItem[] = [
     description: 'High-Performance Systems & Algorithms',
     color: 'from-teal-500/10 to-teal-600/10 border-teal-500/30 text-teal-600 dark:text-teal-400',
     badge: 'Modern C++',
+  },
+
+  // Database
+  {
+    id: 'mysql',
+    name: 'MySQL',
+    category: 'Database',
+    description: 'Relational Schema Design & SQL Queries',
+    color: 'from-teal-500/10 to-teal-600/10 border-teal-500/30 text-teal-600 dark:text-teal-400',
+    badge: 'SQL',
+  },
+  {
+    id: 'postgresql',
+    name: 'PostgreSQL',
+    category: 'Database',
+    description: 'Advanced Relational DB, Indexing & Supabase',
+    color: 'from-teal-500/10 to-teal-600/10 border-teal-500/30 text-teal-600 dark:text-teal-400',
+    badge: 'Postgres',
+  },
+  {
+    id: 'mongodb',
+    name: 'MongoDB',
+    category: 'Database',
+    description: 'Document-Oriented NoSQL & Aggregations',
+    color: 'from-teal-500/10 to-teal-600/10 border-teal-500/30 text-teal-600 dark:text-teal-400',
+    badge: 'NoSQL',
   },
 
   // Mobile

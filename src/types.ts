@@ -42,7 +42,7 @@ export interface ToastMessage {
 export interface SkillItem {
   id: string;
   name: string;
-  category: 'Frontend' | 'Backend' | 'Mobile';
+  category: 'Frontend' | 'Backend' | 'Mobile' | 'Database';
   description: string;
   color: string;
   badge?: string;
