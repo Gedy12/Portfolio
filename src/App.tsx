@@ -1,108 +1,78 @@
-import React, { useState } from 'react';
-import { Navbar } from './components/Navbar';
-import { ScrollProgressBar } from './components/ScrollProgressBar';
-import { HeroSection } from './components/HeroSection';
-import { AboutSection } from './components/AboutSection';
-import { SkillsSection } from './components/SkillsSection';
-import { ProjectsSection } from './components/ProjectsSection';
-import { ContactSection } from './components/ContactSection';
-import { Footer } from './components/Footer';
-import { ProjectsModal } from './components/ProjectsModal';
-import { ContactModal } from './components/ContactModal';
-import { CodeTerminalModal } from './components/CodeTerminalModal';
-import { Toast } from './components/Toast';
+import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { TopNav } from './components/TopNav';
+import { HeroLiquidReveal, NavSection } from './components/HeroLiquidReveal';
+import { SkillStage } from './components/SkillStage';
+import { ProjectStage } from './components/ProjectStage';
+import { ContactStage } from './components/ContactStage';
 import { INITIAL_PROFILE } from './data/portfolioData';
-import { DeveloperProfile, ToastMessage } from './types';
 
 export default function App() {
-  const [profile] = useState<DeveloperProfile>(INITIAL_PROFILE);
-
-  const [isProjectsOpen, setIsProjectsOpen] = useState(false);
-  const [isContactOpen, setIsContactOpen] = useState(false);
-  const [isTerminalModalOpen, setIsTerminalModalOpen] = useState(false);
-  const [toast, setToast] = useState<ToastMessage | null>(null);
-
-  const showToast = (title: string, message?: string, type: 'success' | 'info' = 'success') => {
-    setToast({
-      id: Date.now().toString(),
-      title,
-      message,
-      type,
-    });
-  };
-
-  const scrollToContact = () => {
-    const contactElement = document.getElementById('contact');
-    if (contactElement) {
-      contactElement.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      setIsContactOpen(true);
+  const [activeSection, setActiveSection] = useState<NavSection>('home');
+  const [isDark, setIsDark] = useState<boolean>(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('portfolio_theme') === 'dark';
     }
-  };
+    return false;
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (isDark) {
+      root.classList.add('dark');
+      localStorage.setItem('portfolio_theme', 'dark');
+    } else {
+      root.classList.remove('dark');
+      localStorage.setItem('portfolio_theme', 'light');
+    }
+  }, [isDark]);
 
   return (
-    <div className="min-h-screen bg-[var(--bg-main)] text-[var(--text-primary)] flex flex-col font-['Plus_Jakarta_Sans',sans-serif] selection:bg-teal-500/30 selection:text-teal-200 transition-colors duration-300 scroll-smooth">
-      {/* Scroll Progress Bar */}
-      <ScrollProgressBar />
+    <div className="relative h-dvh w-screen overflow-hidden bg-[var(--bg)] text-[var(--text)] flex flex-col">
+      {/* Subtle Paper Grain Overlay */}
+      <div className="noise-overlay pointer-events-none fixed inset-0 z-50" aria-hidden="true" />
 
-      {/* 1. Navigation / Header */}
-      <Navbar
-        onOpenContact={scrollToContact}
-        onOpenTerminalModal={() => setIsTerminalModalOpen(true)}
+      {/* Top Navigation Bar */}
+      <TopNav
+        activeSection={activeSection}
+        onNavigate={setActiveSection}
+        email={INITIAL_PROFILE.socials.email}
+        isDark={isDark}
+        onToggleTheme={() => setIsDark((prev) => !prev)}
       />
 
-      {/* Main Content Sections */}
-      <main className="flex-1 space-y-12">
-        {/* 2. Hero Section */}
-        <HeroSection
-          profile={profile}
-          onOpenProjects={() => setIsProjectsOpen(true)}
-          onOpenContact={scrollToContact}
-          onOpenTerminalModal={() => setIsTerminalModalOpen(true)}
-          onShowToast={showToast}
-        />
-
-        {/* 3. About Me Section */}
-        <AboutSection onOpenContact={scrollToContact} />
-
-        {/* 4. Skills & Technologies Section */}
-        <SkillsSection onShowToast={showToast} />
-
-        {/* 5. Featured Projects Section */}
-        <ProjectsSection
-          onShowToast={showToast}
-          onOpenModal={() => setIsProjectsOpen(true)}
-        />
-
-        {/* 6. Contact Section */}
-        <ContactSection onShowToast={showToast} />
+      {/* Single-Viewport Stage (Zero Page Scroll) */}
+      <main className="relative flex-1 min-h-0 w-full overflow-hidden">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeSection}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="h-full w-full"
+          >
+            {activeSection === 'home' && (
+              <HeroLiquidReveal
+                profile={INITIAL_PROFILE}
+                onNavigate={setActiveSection}
+              />
+            )}
+            {activeSection === 'skill' && (
+              <SkillStage onNavigate={setActiveSection} />
+            )}
+            {activeSection === 'project' && (
+              <ProjectStage onNavigate={setActiveSection} />
+            )}
+            {activeSection === 'contact' && (
+              <ContactStage
+                profile={INITIAL_PROFILE}
+                onNavigate={setActiveSection}
+              />
+            )}
+          </motion.div>
+        </AnimatePresence>
       </main>
-
-      {/* 7. Footer */}
-      <Footer onOpenContact={scrollToContact} />
-
-      {/* Interactive Modals */}
-      <ProjectsModal
-        isOpen={isProjectsOpen}
-        onClose={() => setIsProjectsOpen(false)}
-        onCopyNotice={(msg) => showToast('Project Explorer', msg, 'info')}
-      />
-
-      <ContactModal
-        isOpen={isContactOpen}
-        onClose={() => setIsContactOpen(false)}
-        profile={profile}
-        onShowToast={showToast}
-      />
-
-      <CodeTerminalModal
-        isOpen={isTerminalModalOpen}
-        onClose={() => setIsTerminalModalOpen(false)}
-        onShowToast={showToast}
-      />
-
-      {/* Global Toast Notification */}
-      <Toast toast={toast} onClose={() => setToast(null)} />
     </div>
   );
 }

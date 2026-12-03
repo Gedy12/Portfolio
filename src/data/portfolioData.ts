@@ -1,5 +1,5 @@
 import { DeveloperProfile, ProjectItem, SkillItem } from '../types';
-import defaultProfilePic from '../assets/images/geda_mulatu_profile_1786547745840.jpg';
+import defaultProfilePic from '../assets/images/geda_profile_new.jpg';
 
 export const SKILLS_DATA: SkillItem[] = [
   // Frontend

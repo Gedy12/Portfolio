@@ -23,7 +23,7 @@ export interface DeveloperProfile {
 export interface ProjectItem {
   id: string;
   title: string;
-  category: 'Web' | 'Mobile' | 'Full-Stack';
+  category: 'Web' | 'Mobile' | 'Full-Stack' | 'Systems';
   description: string;
   tags: string[];
   image: string;

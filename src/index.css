@@ -4,70 +4,99 @@
 
 @layer base {
   :root {
-    /* Champagne Light Theme */
-    --bg-main: #FAF8F2;             /* Soft Champagne Cream Canvas */
-    --bg-surface: #FFFFFF;          /* Pure Card Surface */
-    --border-color: #E6DFCE;        /* Champagne Border */
-    --text-primary: #08241C;         /* Deep Emerald Ink Text */
-    --text-secondary: #3B5249;       /* High Contrast Readable Slate-Emerald */
-    --brand-primary: #0A3227;       /* Rich Emerald Ink */
-    --brand-accent: #C29B38;        /* Champagne Gold Accent */
-    --brand-champagne-light: #F4ECC8;/* Champagne Pill Highlight */
-    --accent-emerald: #059669;      /* Emerald Green Status Glow */
+    /* Light Mode: Warm Ivory + Racing Green Ink + Polo Burgundy + Saddle Tan */
+    --bg: #F6F2EA;
+    --surface: #EAE3D5;
+    --surface-hover: #DFD5C2;
+    --text: #18352B;              /* Racing Green */
+    --text-muted: #3A544A;        /* High-contrast muted Racing Green */
+    --accent: #641E2A;            /* Polo Burgundy */
+    --accent-text: #641E2A;       /* Polo Burgundy on light */
+    --accent-contrast: #F6F2EA;   /* Text on Polo Burgundy */
+    --tan: #C9B99A;               /* Saddle Tan */
+    --border: rgba(24, 53, 43, 0.16);
+
+    /* Liquid Reveal Inverted Layer (Light Mode -> Deep Racing Green Studio) */
+    --reveal-bg: #18352B;
+    --reveal-text: #F6F2EA;
+    --reveal-muted: #C9B99A;
+    --reveal-accent: #C9B99A;
+    --reveal-border: rgba(201, 185, 154, 0.25);
   }
 
   .dark {
-    /* Emerald Ink Dark Theme */
-    --bg-main: #031812;             /* Deep Emerald Ink Canvas */
-    --bg-surface: #07261D;          /* Emerald Ink Card Surface */
-    --border-color: #0F3F32;        /* Emerald Ink Card Border */
-    --text-primary: #F3EFE3;         /* Champagne Off-White Primary Text */
-    --text-secondary: #B0C4BC;       /* High Contrast Light Emerald Tint Text */
-    --brand-primary: #10B981;       /* Emerald Accent Glow */
-    --brand-accent: #E2BF65;        /* Radiant Champagne Gold */
-    --brand-champagne-light: #0D382B;/* Dark Mode Pill Highlight */
-    --accent-emerald: #10B981;      /* Bright Emerald Green */
+    /* Dark Mode: Deep Racing Green + Saddle Tan + Polo Burgundy */
+    --bg: #10241D;
+    --surface: #18352B;           /* Racing Green */
+    --surface-hover: #214539;
+    --text: #F6F2EA;              /* Crisp Ivory */
+    --text-muted: #C9B99A;        /* Saddle Tan */
+    --accent: #641E2A;            /* Polo Burgundy */
+    --accent-text: #C9B99A;       /* Saddle Tan accent text for crisp legibility on dark */
+    --accent-contrast: #F6F2EA;
+    --tan: #C9B99A;               /* Saddle Tan */
+    --border: rgba(201, 185, 154, 0.2);
+
+    /* Liquid Reveal Inverted Layer (Dark Mode -> Warm Saddle Tan Studio) */
+    --reveal-bg: #C9B99A;
+    --reveal-text: #18352B;
+    --reveal-muted: #2B453B;
+    --reveal-accent: #641E2A;
+    --reveal-border: rgba(24, 53, 43, 0.2);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100dvh;
+    width: 100vw;
+    overflow: hidden;
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 }
 
-html {
-  background-color: var(--bg-main);
-  color: var(--text-primary);
+.font-display {
+  font-family: 'Syne', sans-serif;
 }
 
-body {
-  background-color: var(--bg-main);
-  color: var(--text-primary);
-  transition: background-color 0.3s ease, color 0.3s ease;
+.font-mono-tech {
+  font-family: 'JetBrains Mono', monospace;
 }
 
-@layer utilities {
-  .bg-subtle-grid {
-    background-size: 36px 36px;
-    background-image: 
-      linear-gradient(to right, rgba(194, 155, 56, 0.08) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(194, 155, 56, 0.08) 1px, transparent 1px);
-  }
-
-  .dark .bg-subtle-grid {
-    background-image: 
-      linear-gradient(to right, rgba(15, 63, 50, 0.45) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(15, 63, 50, 0.45) 1px, transparent 1px);
-  }
+/* Subtle architectural grain overlay */
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
 }
 
-/* Custom smooth scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+/* Creative magnetic liquid button fill */
+.btn-liquid-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
 }
-::-webkit-scrollbar-track {
-  background: var(--bg-main);
+
+.btn-liquid-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #641E2A; /* Polo Burgundy */
+  border-radius: 9999px;
+  transform: translateY(102%) scale(1.05);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
 }
-::-webkit-scrollbar-thumb {
-  background: var(--border-color);
-  border-radius: 4px;
+
+.btn-liquid-cta:hover::before {
+  transform: translateY(0%) scale(1.05);
+  border-radius: 0px;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: var(--brand-accent);
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
