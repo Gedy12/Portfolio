@@ -30,7 +30,7 @@ export const ContactStage: React.FC<ContactStageProps> = ({
 
   const channels = [
     { label: 'GitHub', value: '@Gedy12', href: profile.socials.github },
-    { label: 'LinkedIn', value: 'in/gedamulatu', href: profile.socials.linkedin },
+    { label: 'LinkedIn', value: 'in/geda-mulatu', href: profile.socials.linkedin },
     ...(profile.socials.telegram
       ? [{ label: 'Telegram', value: '@Gedy12', href: profile.socials.telegram }]
       : []),

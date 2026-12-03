@@ -2,10 +2,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Pause, Play } from 'lucide-react';
 
 /**
- * Generates an in-memory 16-second seamless Rain + Piano WAV Blob URL
- * so playback uses a standard HTMLAudioElement with zero network dependency.
+ * Generates an in-memory 16-second seamless Soft Music (warm ambient piano & pad) WAV Blob URL
+ * with zero rain noise and reliable HTMLAudioElement playback.
  */
-function createRainPianoWavUrl(): string {
+function createSoftMusicWavUrl(): string {
   const sampleRate = 22050;
   const durationSec = 16;
   const numSamples = sampleRate * durationSec;
@@ -35,59 +35,75 @@ function createRainPianoWavUrl(): string {
 
   const mix = new Float32Array(numSamples);
 
-  // 1. Soft, steady rain ambience bed
-  let lp1 = 0;
-  let lp2 = 0;
-  for (let i = 0; i < numSamples; i++) {
-    const white = Math.random() * 2 - 1;
-    lp1 = lp1 * 0.88 + white * 0.12;
-    lp2 = lp2 * 0.65 + lp1 * 0.35;
-    // Gentle raindrop shimmer + soft hiss
-    mix[i] = (lp2 * 0.16 + lp1 * 0.05);
+  // 1. Warm sustained ambient pad chords (4 bars x 4s = 16s, no noise)
+  const pads: { start: number; dur: number; freqs: number[] }[] = [
+    { start: 0, dur: 4, freqs: [146.83, 220.0, 277.18] },   // Dmaj7 pad
+    { start: 4, dur: 4, freqs: [123.47, 185.0, 246.94] },   // Bm7 pad
+    { start: 8, dur: 4, freqs: [98.0, 146.83, 196.0] },     // Gmaj7 pad
+    { start: 12, dur: 4, freqs: [110.0, 164.81, 220.0] },   // A6 pad
+  ];
+
+  for (const pad of pads) {
+    const startIdx = Math.floor(pad.start * sampleRate);
+    const totalLen = Math.floor(pad.dur * sampleRate);
+    const fadeLen = Math.floor(0.8 * sampleRate);
+
+    for (let j = 0; j < totalLen; j++) {
+      const idx = (startIdx + j) % numSamples;
+      const t = j / sampleRate;
+      const env =
+        j < fadeLen
+          ? j / fadeLen
+          : j > totalLen - fadeLen
+          ? (totalLen - j) / fadeLen
+          : 1;
+
+      let sum = 0;
+      for (const f of pad.freqs) {
+        sum += Math.sin(2 * Math.PI * f * t);
+      }
+      mix[idx] += (sum / pad.freqs.length) * env * 0.16;
+    }
   }
 
-  // 2. Expressive Rain Piano melody & warm chords (16s loop)
+  // 2. Soft melodic piano notes over the warm pad
   const notes: { time: number; freq: number; dur: number; amp: number }[] = [
     // Bar 1 (Dmaj9)
-    { time: 0.0, freq: 146.83, dur: 3.6, amp: 0.28 },
-    { time: 0.05, freq: 293.66, dur: 2.8, amp: 0.24 },
-    { time: 0.5, freq: 369.99, dur: 2.4, amp: 0.22 },
-    { time: 1.0, freq: 440.0, dur: 2.4, amp: 0.24 },
-    { time: 1.5, freq: 554.37, dur: 2.2, amp: 0.22 },
-    { time: 2.2, freq: 659.25, dur: 2.4, amp: 0.25 },
-    { time: 3.0, freq: 440.0, dur: 1.8, amp: 0.20 },
+    { time: 0.0, freq: 293.66, dur: 2.8, amp: 0.24 },
+    { time: 0.55, freq: 369.99, dur: 2.4, amp: 0.21 },
+    { time: 1.1, freq: 440.0, dur: 2.4, amp: 0.23 },
+    { time: 1.75, freq: 554.37, dur: 2.2, amp: 0.20 },
+    { time: 2.45, freq: 659.25, dur: 2.4, amp: 0.23 },
+    { time: 3.2, freq: 440.0, dur: 1.8, amp: 0.18 },
 
     // Bar 2 (Bm7)
-    { time: 4.0, freq: 123.47, dur: 3.6, amp: 0.28 },
-    { time: 4.05, freq: 246.94, dur: 2.8, amp: 0.24 },
-    { time: 4.5, freq: 293.66, dur: 2.4, amp: 0.22 },
-    { time: 5.0, freq: 369.99, dur: 2.4, amp: 0.24 },
-    { time: 5.5, freq: 440.0, dur: 2.2, amp: 0.22 },
-    { time: 6.2, freq: 587.33, dur: 2.4, amp: 0.25 },
-    { time: 7.0, freq: 369.99, dur: 1.8, amp: 0.20 },
+    { time: 4.0, freq: 246.94, dur: 2.8, amp: 0.24 },
+    { time: 4.55, freq: 293.66, dur: 2.4, amp: 0.21 },
+    { time: 5.1, freq: 369.99, dur: 2.4, amp: 0.23 },
+    { time: 5.75, freq: 440.0, dur: 2.2, amp: 0.20 },
+    { time: 6.45, freq: 587.33, dur: 2.4, amp: 0.23 },
+    { time: 7.2, freq: 369.99, dur: 1.8, amp: 0.18 },
 
     // Bar 3 (Gmaj7)
-    { time: 8.0, freq: 98.0, dur: 3.6, amp: 0.28 },
-    { time: 8.05, freq: 196.0, dur: 2.8, amp: 0.24 },
-    { time: 8.5, freq: 246.94, dur: 2.4, amp: 0.22 },
-    { time: 9.0, freq: 293.66, dur: 2.4, amp: 0.24 },
-    { time: 9.5, freq: 369.99, dur: 2.2, amp: 0.22 },
-    { time: 10.2, freq: 493.88, dur: 2.4, amp: 0.25 },
-    { time: 11.0, freq: 293.66, dur: 1.8, amp: 0.20 },
+    { time: 8.0, freq: 196.0, dur: 2.8, amp: 0.24 },
+    { time: 8.55, freq: 246.94, dur: 2.4, amp: 0.21 },
+    { time: 9.1, freq: 293.66, dur: 2.4, amp: 0.23 },
+    { time: 9.75, freq: 369.99, dur: 2.2, amp: 0.20 },
+    { time: 10.45, freq: 493.88, dur: 2.4, amp: 0.23 },
+    { time: 11.2, freq: 293.66, dur: 1.8, amp: 0.18 },
 
-    // Bar 4 (Em9 -> A6)
-    { time: 12.0, freq: 164.81, dur: 3.6, amp: 0.28 },
-    { time: 12.05, freq: 246.94, dur: 2.8, amp: 0.24 },
-    { time: 12.5, freq: 329.63, dur: 2.4, amp: 0.22 },
-    { time: 13.0, freq: 369.99, dur: 2.4, amp: 0.24 },
-    { time: 13.8, freq: 440.0, dur: 2.2, amp: 0.25 },
-    { time: 14.6, freq: 329.63, dur: 1.8, amp: 0.20 },
+    // Bar 4 (A6)
+    { time: 12.0, freq: 220.0, dur: 2.8, amp: 0.24 },
+    { time: 12.55, freq: 277.18, dur: 2.4, amp: 0.21 },
+    { time: 13.1, freq: 329.63, dur: 2.4, amp: 0.23 },
+    { time: 13.85, freq: 440.0, dur: 2.2, amp: 0.22 },
+    { time: 14.65, freq: 329.63, dur: 1.8, amp: 0.18 },
   ];
 
   for (const n of notes) {
     const startIdx = Math.floor(n.time * sampleRate);
     const totalLen = Math.floor(n.dur * sampleRate);
-    const attackLen = Math.floor(0.018 * sampleRate);
+    const attackLen = Math.floor(0.025 * sampleRate);
 
     for (let j = 0; j < totalLen; j++) {
       const idx = (startIdx + j) % numSamples;
@@ -95,19 +111,17 @@ function createRainPianoWavUrl(): string {
       const env =
         j < attackLen
           ? j / attackLen
-          : Math.exp(-2.1 * (t / n.dur));
+          : Math.exp(-2.2 * (t / n.dur));
 
-      // Rich piano harmonic blend (fundamental + 2nd + soft 3rd)
       const wave =
-        Math.sin(2 * Math.PI * n.freq * t) * 0.68 +
-        Math.sin(2 * Math.PI * n.freq * 2 * t) * 0.24 * Math.exp(-1.5 * t) +
-        Math.sin(2 * Math.PI * n.freq * 3 * t) * 0.08 * Math.exp(-2.5 * t);
+        Math.sin(2 * Math.PI * n.freq * t) * 0.72 +
+        Math.sin(2 * Math.PI * n.freq * 2 * t) * 0.22 * Math.exp(-1.6 * t) +
+        Math.sin(2 * Math.PI * n.freq * 3 * t) * 0.06 * Math.exp(-2.6 * t);
 
       mix[idx] += wave * env * n.amp;
     }
   }
 
-  // Soft-clip & write 16-bit PCM
   for (let i = 0; i < numSamples; i++) {
     const clamped = Math.tanh(mix[i] * 1.15);
     view.setInt16(44 + i * 2, Math.max(-1, Math.min(1, clamped)) * 32767, true);
@@ -125,7 +139,7 @@ export const ClassicalMusicPlayer: React.FC = () => {
   const userPausedRef = useRef(false);
 
   useEffect(() => {
-    const wavUrl = createRainPianoWavUrl();
+    const wavUrl = createSoftMusicWavUrl();
     const audio = new Audio(wavUrl);
     audio.loop = true;
     audio.volume = 0.85;
@@ -137,12 +151,10 @@ export const ClassicalMusicPlayer: React.FC = () => {
     audio.addEventListener('play', onPlay);
     audio.addEventListener('pause', onPause);
 
-    // Attempt autoplay on load/refresh
     audio.play().catch(() => {
       setIsPlaying(false);
     });
 
-    // If browser blocked autoplay, start immediately on first user gesture anywhere
     const unlockOnGesture = (e: Event) => {
       if (btnRef.current && btnRef.current.contains(e.target as Node)) return;
       if (userPausedRef.current || !audio.paused) return;
@@ -185,8 +197,8 @@ export const ClassicalMusicPlayer: React.FC = () => {
       ref={btnRef}
       type="button"
       onClick={toggleMusic}
-      aria-label={isPlaying ? 'Pause background music' : 'Play background music'}
-      title={isPlaying ? 'Pause background music' : 'Play background music'}
+      aria-label={isPlaying ? 'Pause soft music' : 'Play soft music'}
+      title={isPlaying ? 'Pause soft music' : 'Play soft music'}
       className={`group inline-flex items-center gap-2 px-3.5 py-2 rounded-full border transition-all duration-300 cursor-pointer ${
         isPlaying
           ? 'bg-[#641E2A] text-[#F6F2EA] border-[#641E2A] shadow-sm'

@@ -133,7 +133,7 @@ export const INITIAL_PROFILE: DeveloperProfile = {
   ],
   socials: {
     github: "https://github.com/Gedy12",
-    linkedin: "https://linkedin.com/in/gedamulatu",
+    linkedin: "https://www.linkedin.com/in/geda-mulatu-b36470270?utm_source=share_via&utm_content=profile&utm_medium=member_android",
     email: "aitips68@gmail.com",
     telegram: "https://t.me/Gedy12"
   },
